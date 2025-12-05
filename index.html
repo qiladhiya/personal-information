@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fathimah Aqila Dhiya | Personal Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --bg-alt: #ffeef7;
+      --card: #ffffff;
+      --primary: #f5c6da;
+      --primary-strong: #e79abf;
+      --primary-soft: #fde7f1;
+      --border: #f1d3e4;
+      --text-main: #222222;
+      --text-muted: #6b6b6b;
+      --accent: #f8a3c3;
+      --shadow-soft: 0 14px 40px rgba(230, 155, 191, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg) 0%, #ffffff 40%, var(--bg-alt) 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 247, 251, 0.9);
+      border-bottom: 1px solid rgba(241, 211, 228, 0.7);
+    }
+
+    .nav-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.15s ease;
+    }
+
+    nav a:hover {
+      background: var(--primary-soft);
+      color: var(--text-main);
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+      gap: 28px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .hero-main {
+      background: radial-gradient(circle at 0 0, #ffe0ef 0, #ffffff 42%, #ffe8f3 100%);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 154, 191, 0.6);
+      background: rgba(252, 232, 244, 0.8);
+      font-size: 0.8rem;
+      color: #9d295c;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ff5c93;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-role {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-strong), var(--accent));
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(230, 137, 183, 0.45);
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text-main);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary-strong);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 18px;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-block;
+    }
+
+    .hero-side {
+      height: 260px;
+      border-radius: 26px;
+      background: conic-gradient(from 220deg, #ffe4f2, #f5c6da, #fdf2f8, #fbe0ef, #ffe4f2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-side-inner {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      text-align: left;
+      width: 100%;
+      max-width: 280px;
+      border: 1px solid rgba(241, 211, 228, 0.9);
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #9d295c;
+    }
+
+    .hero-quote {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .hero-label {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #b85a87;
+    }
+
+    /* GENERIC CARDS & GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      box-shadow: 0 10px 30px rgba(243, 209, 229, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #803355;
+    }
+
+    .pill-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* EDUCATION TIMELINE */
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-top: 12px;
+      padding-left: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--primary-strong);
+      box-shadow: 0 0 0 4px rgba(245, 198, 218, 0.7);
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* SKILLS LIST */
+    .skill-list {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .skill-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(241, 211, 228, 0.9);
+    }
+
+    .skill-list span.level {
+      font-size: 0.8rem;
+      color: #b05986;
+    }
+
+    /* CONTACT */
+    .contact-list {
+      list-style: none;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .contact-list li + li {
+      margin-top: 4px;
+    }
+
+    .contact-list a {
+      color: #b05986;
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="nav-wrapper">
+      <div class="brand">
+        <span class="brand-title">Fathimah Aqila Dhiya</span>
+        <span class="brand-sub">Agroindustrial Engineering · IPB University</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#education">Pendidikan</a></li>
+          <li><a href="#experience">Pengalaman</a></li>
+          <li><a href="#skills">Skill</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-main">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Available for collaboration & youth projects
+        </div>
+        <h1 class="hero-title">Building impact through agroindustry, youth leadership, and global collaboration.</h1>
+        <p class="hero-role">Mahasiswa Teknik Industri Pertanian IPB dengan fokus pada public relations, partnership, event management, dan pengembangan kepemimpinan pemuda.</p>
+        <p class="hero-text">
+          Berpengalaman di IAAS Indonesia, IAAS LC IPB, dan Century IPB dalam mengelola program,
+          kemitraan institusional, dan inisiatif berbasis keberlanjutan. Tertarik pada jalur karier
+          internasional, studi lanjut, dan kontribusi pada agenda pembangunan global.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#experience" class="btn-primary">Lihat pengalaman utama</a>
+          <a href="#contact" class="btn-ghost">Hubungi untuk kolaborasi</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>📍 Bogor, Indonesia</span>
+          <span>🎯 Fokus: leadership, PR, sustainability, youth empowerment</span>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="hero-side-inner">
+          <div class="hero-label">Personal note</div>
+          <div class="hero-tagline">“Grow fast, stay grounded, build something that matters.”</div>
+          <p class="hero-quote">
+            Memandang organisasi sebagai ruang latihan kepemimpinan yang konkret:
+            mengelola orang, waktu, dan ekspektasi, sambil tetap selaras dengan
+            nilai keberlanjutan dan kolaborasi global.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <h2 class="section-title">Tentang Saya</h2>
+        <p class="section-subtitle">Ringkasan singkat siapa saya dan apa yang ingin dibangun.</p>
+      </div>
+      <p>
+        Saya adalah mahasiswa Teknik Industri Pertanian IPB University yang aktif di berbagai organisasi
+        tingkat lokal hingga nasional. Minat utama saya berada pada public relations, partnership development,
+        event management, leadership, dan global youth collaboration. Ke depannya, saya ingin membangun
+        karier dengan kombinasi antara industri agro, pengembangan pemuda, dan ekosistem internasional.
+      </p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-header">
+        <h2 class="section-title">Pendidikan</h2>
+        <p class="section-subtitle">Landasan akademik yang mendukung perjalanan kepemimpinan.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">S1 Teknik Industri Pertanian – IPB University</div>
+          <div class="timeline-meta">Fakultas Teknologi Industri Pertanian · 2024 – sekarang</div>
+          <p>Fokus pada sistem agroindustri, manajemen proses, dan pengembangan solusi berkelanjutan di sektor pangan dan pertanian.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-title">Pengalaman & Kepemimpinan</h2>
+        <p class="section-subtitle">Peran yang membentuk cara saya berpikir dan bekerja.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Quality Board of Partnership – IAAS Indonesia</h3>
+          <div class="card-meta">Pengembangan kemitraan nasional · 2024 – sekarang</div>
+          <p>
+            Mendukung penguatan standar kemitraan IAAS Indonesia, memetakan potensi kolaborasi,
+            dan membantu Local Committee dalam menjaga kualitas hubungan dengan partner eksternal.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Partnership Strategy</span>
+            <span class="pill">Stakeholder Mapping</span>
+            <span class="pill pill-outline">National Level</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Public Relations & Partnership – IAAS LC IPB</h3>
+          <div class="card-meta">Komunikasi & hubungan eksternal · 2024</div>
+          <p>
+            Mengelola komunikasi eksternal, menyusun materi publikasi, dan membangun kerja sama
+            dengan institusi pendidikan, komunitas, dan mitra strategis untuk program IAAS LC IPB.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Public Relations</span>
+            <span class="pill">Branding</span>
+            <span class="pill pill-outline">Event Collaboration</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Human Resources Development – Century IPB</h3>
+          <div class="card-meta">HRD Staff · 2024</div>
+          <p>
+            Berkontribusi dalam penyusunan evaluasi anggota, pengembangan Code of Conduct internal,
+            dan penguatan budaya organisasi yang suportif dan produktif.
+          </p>
+          <div class="pill-row">
+            <span class="pill">People Management</span>
+            <span class="pill">Internal Assessment</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Project Leader – Program Agventure</h3>
+          <div class="card-meta">Program edukasi & kunjungan · IAAS LC IPB</div>
+          <p>
+            Memimpin perencanaan dan pelaksanaan program edukasi bertema pertanian berkelanjutan
+            dengan melibatkan peserta lintas institusi dan berbagai mitra eksternal.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Project Management</span>
+            <span class="pill">Event Design</span>
+            <span class="pill pill-outline">Sustainability</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skill Utama</h2>
+        <p class="section-subtitle">Kombinasi kemampuan teknis dan soft skills yang sedang diasah.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Leadership & Management</h3>
+          <ul class="skill-list">
+            <li>
+              <span>Team coordination & delegation</span>
+              <span class="level">Intermediate – aktif di organisasi</span>
+            </li>
+            <li>
+              <span>Event & program management</span>
+              <span class="level">Intermediate</span>
+            </li>
+            <li>
+              <span>Strategic planning (basic)</span>
+              <span class="level">Developing</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Communication & PR</h3>
+          <ul class="skill-list">
+            <li>
+              <span>Public relations & partnership</span>
+              <span class="level">Intermediate</span>
+            </li>
+            <li>
+              <span>Content & copywriting</span>
+              <span class="level">Intermediate</span>
+            </li>
+            <li>
+              <span>Presentation & facilitation</span>
+              <span class="level">Developing</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Kontak & Koneksi</h2>
+        <p class="section-subtitle">Terbuka untuk diskusi, kolaborasi, dan kesempatan pengembangan.</p>
+      </div>
+      <p>
+        Jika tertarik untuk berdiskusi terkait agroindustri, youth empowerment, atau peluang
+        kolaborasi program, saya dapat dihubungi melalui kanal berikut:
+      </p>
+
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="mailto:fathimah1aqila@gmail.com">fathimah1aqila@gmail.com</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/qiladhiya" target="_blank">linkedin.com/in/qiladhiya</a></li>
+        <li><strong>Instagram:</strong> <a href="https://instagram.com/qiladhiya" target="_blank">@qiladhiya</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Fathimah Aqila Dhiya · Personal Portfolio
+  </footer>
+</body>
+</html>
